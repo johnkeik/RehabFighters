@@ -20,8 +20,8 @@ export class ContactComponent {
   emailLoading: boolean = false;
 
   onInputChange() {
-    this.informativeMessage = '';
-    this.messageType = '';
+    // this.informativeMessage = '';
+    // this.messageType = '';
   }
   public sendEmail(e: Event, contactForm: NgForm) {
     this.informativeMessage = '';

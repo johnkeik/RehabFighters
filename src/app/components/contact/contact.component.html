@@ -82,11 +82,8 @@
       }}</a>
     </h1>
     <h1
-      class="font-gothamBlack text-base text-start"
-      [ngStyle]="{
-        'text-green-500': informativeMessage === 'success',
-        'text-red-500': informativeMessage === 'error'
-      }"
+      class="font-gothamBlack text-sm text-start"
+      [ngClass]="messageType === 'success' ? 'text-green-500' : 'text-red-500'"
       *ngIf="informativeMessage !== ''"
     >
       {{ informativeMessage }}
