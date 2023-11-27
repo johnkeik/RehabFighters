@@ -6,12 +6,13 @@
     μυοσκελετικών τραυματισμών και παθήσεων που εμφανίζονται συχνά στα μαχητικά
     αθλήματα.
   </h1>
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px] self-stretch">
     <app-card
-      *ngFor="let category of categories"
+      *ngFor="let category of categories; let i = index"
       [title]="category.title"
       [subtitle]="category.subtitle"
       [injuries]="category.injuries"
+      [index]="i"
     ></app-card>
   </div>
 </div>

@@ -12,4 +12,5 @@ export class CardComponent {
   @Input() title: string;
   @Input() subtitle?: string;
   @Input() injuries: string[];
+  @Input() index: number;
 }
