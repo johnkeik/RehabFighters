@@ -1,18 +1,30 @@
-<div class="flex flex-col items-center gap-10">
-  <h1
-    class="font-gothamBlack italic text-lg text-center max-w-[300px] sm:max-w-[500px]"
-  >
-    Στο Rehab Fighters ειδικευόμαστε στην αποκατάσταση σε ένα ευρύ φάσμα
-    μυοσκελετικών τραυματισμών και παθήσεων που εμφανίζονται συχνά στα μαχητικά
-    αθλήματα.
-  </h1>
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px] self-stretch">
-    <app-card
-      *ngFor="let category of categories; let i = index"
-      [title]="category.title"
-      [subtitle]="category.subtitle"
-      [injuries]="category.injuries"
-      [index]="i"
-    ></app-card>
+<div class="injuries-container">
+  <!-- Hero Section -->
+  <section class="injuries-hero">
+    <h1 class="injuries-hero-title">
+      <span class="highlight">Συχνοί</span> Τραυματισμοί
+    </h1>
+    <div class="title-underline"></div>
+    <p class="injuries-subtitle">
+      Στο Rehab Fighters ειδικευόμαστε στην αποκατάσταση σε ένα ευρύ φάσμα
+      μυοσκελετικών τραυματισμών και παθήσεων που εμφανίζονται συχνά στα μαχητικά
+      αθλήματα.
+    </p>
+  </section>
+
+  <!-- Injuries Grid -->
+  <div class="injuries-grid">
+    <article class="injury-card" *ngFor="let category of categories">
+      <div class="card-header">
+        <h2 class="card-title">{{ category.title }}</h2>
+        <p *ngIf="category.subtitle" class="card-subtitle">{{ category.subtitle }}</p>
+      </div>
+      
+      <ul class="injuries-list">
+        <li *ngFor="let injury of category.injuries" class="injury-item">
+          {{ injury }}
+        </li>
+      </ul>
+    </article>
   </div>
 </div>

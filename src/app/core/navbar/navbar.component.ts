@@ -3,6 +3,7 @@ import {
   ElementRef,
   EventEmitter,
   HostListener,
+  OnInit,
   Output,
   Renderer2,
 } from '@angular/core';
@@ -19,13 +20,20 @@ import {
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   isNavbarVisible = false;
   get buttonImage(): string {
     return this.isNavbarVisible ? 'close.svg' : 'hamburger.svg';
   }
   constructor(private renderer: Renderer2, private el: ElementRef) {}
   private lastScrollTop = 0;
+
+  ngOnInit() {
+    // Show navbar by default on desktop
+    if (window.innerWidth >= 780) {
+      this.isNavbarVisible = true;
+    }
+  }
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -35,7 +43,7 @@ export class NavbarComponent {
       document.body.scrollTop ||
       0;
 
-    if (window.innerWidth >= 700) {
+    if (window.innerWidth >= 780) {
       if (currentScrollTop > this.lastScrollTop) {
         // Scrolling down
         this.isNavbarVisible = false;
@@ -53,7 +61,7 @@ export class NavbarComponent {
   }
   onToggleNavbar(data: NavbarToggle): void {
     this.isNavbarVisible = data.isNavbarVisible;
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 780) {
       this.renderer.setStyle(
         document.body,
         'overflow',

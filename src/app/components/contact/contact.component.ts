@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { NgForm, FormsModule } from '@angular/forms';
 import { LoaderComponent } from '../loader/loader.component';
+import { gsap } from 'gsap';
+
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -10,7 +12,7 @@ import { LoaderComponent } from '../loader/loader.component';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
-export class ContactComponent {
+export class ContactComponent implements OnInit, AfterViewInit {
   user_name: string = '';
   user_email: string = '';
   message: string = '';
@@ -19,10 +21,57 @@ export class ContactComponent {
   messageType: string = '';
   emailLoading: boolean = false;
 
-  onInputChange() {
-    // this.informativeMessage = '';
-    // this.messageType = '';
+  ngOnInit() {
+    // Empty - we'll set states in ngAfterViewInit
   }
+
+  ngAfterViewInit() {
+    // Set initial states for animations
+    gsap.set('.contact-hero-title', { opacity: 0, y: 30 });
+    gsap.set('.contact-info-card', { opacity: 0, y: 30 });
+    gsap.set('.contact-form-card', { opacity: 0, y: 30 });
+    
+    setTimeout(() => {
+      this.initAnimations();
+    }, 50);
+  }
+
+  initAnimations() {
+    // Hero title animation
+    gsap.to('.contact-hero-title', {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power2.out'
+    });
+
+    // Info card animation
+    gsap.to('.contact-info-card', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      delay: 0.3,
+      ease: 'power2.out'
+    });
+
+    // Form card animation
+    gsap.to('.contact-form-card', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      delay: 0.5,
+      ease: 'power2.out'
+    });
+  }
+
+  onInputChange() {
+    // Clear messages when user starts typing
+    if (this.informativeMessage !== '') {
+      this.informativeMessage = '';
+      this.messageType = '';
+    }
+  }
+
   public sendEmail(e: Event, contactForm: NgForm) {
     this.informativeMessage = '';
     this.messageType = '';
@@ -40,7 +89,6 @@ export class ContactComponent {
           this.messageType = 'success';
           contactForm.reset();
           this.emailLoading = false;
-          console.log(this.informativeMessage);
         },
         (error) => {
           this.informativeMessage =

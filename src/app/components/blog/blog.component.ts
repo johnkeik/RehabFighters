@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BLOG_ARTICLES, BlogArticle } from './blog-data';
+
+gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-blog',
@@ -8,30 +13,57 @@ import { CommonModule } from '@angular/common';
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.scss',
 })
-export class BlogComponent {
-  expanded1 = false;
-  expanded2 = false;
-  expanded3 = false;
+export class BlogComponent implements OnInit, AfterViewInit {
+  articles = BLOG_ARTICLES;
+  selectedArticle: BlogArticle | null = null;
 
-  toggle1() {
-    this.expanded1 = !this.expanded1;
-    this.expanded2 = false;
-    this.expanded3 = false;
-
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  ngOnInit() {
+    // Set initial states for animations
+    gsap.set('.blog-hero-title', { opacity: 0, y: 30 });
+    gsap.set('.blog-card', { opacity: 0, y: 50 });
   }
-  toggle2() {
-    this.expanded2 = !this.expanded2;
-    this.expanded1 = false;
-    this.expanded3 = false;
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  ngAfterViewInit() {
+    this.initAnimations();
   }
-  toggle3() {
-    this.expanded3 = !this.expanded3;
-    this.expanded1 = false;
-    this.expanded2 = false;
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  initAnimations() {
+    // Hero title animation
+    gsap.to('.blog-hero-title', {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.blog-hero-title',
+        start: 'top 80%',
+        toggleActions: 'play none none none'
+      }
+    });
+
+    // Blog cards staggered animation
+    gsap.to('.blog-card', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.blog-grid',
+        start: 'top 80%',
+        toggleActions: 'play none none none'
+      }
+    });
+  }
+
+  openArticle(article: BlogArticle) {
+    this.selectedArticle = article;
+    setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    }, 100);
+  }
+
+  closeArticle() {
+    this.selectedArticle = null;
   }
 }

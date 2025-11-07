@@ -1,95 +1,55 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent } from './card/card.component';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { INJURY_CATEGORIES } from './injuries-data';
 
-interface Category {
-  title: string;
-  subtitle?: string;
-  injuries: string[];
-}
+gsap.registerPlugin(ScrollTrigger);
+
 @Component({
   selector: 'app-common-injuries',
   standalone: true,
-  imports: [CommonModule, CardComponent],
+  imports: [CommonModule],
   templateUrl: './common-injuries.component.html',
   styleUrl: './common-injuries.component.scss',
 })
-export class CommonInjuriesComponent {
-  categories: Category[] = [
-    {
-      title: 'Συχνές παθήσεις ώμου',
-      injuries: [
-        'Τενοντίτιδα στροφικού πετάλου ή δικεφάλου',
-        'Κακώσεις ακρωμιοκλειδικής',
-        'Αστάθεια - εξάρθρηματα',
-        'Βλάβες SLAP, Bankart',
-        'Ρήξεις επιχειλίου χόνδρου',
-        'Ρήξεις στροφικού πετάλου ή δικεφάλου',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις αγκώνα',
-      subtitle: '',
-      injuries: [
-        'Επικονδυλίτιδα (tennis ή golfers elbow)',
-        'Κάταγμα ή εξάρθρημα αγκώνα',
-        'Συνδεσμικές κακώσεις αγκώνα',
-        'Ωλένια νευρίτιδα',
-        'Ορογονοθυλακίτιδα αγκώνα',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις χεριού',
-      injuries: [
-        'Κατάγματα οστών (κερκίδας, ωλένης, καρπού, δακτύλων)',
-        'Τενοντίτιδες εκτεινόντων – καμπτήρων μυών',
-        'Κακώσεις τρίγωνου χόνδρου',
-        'Σύνδρομο καρπιαίου σωλήνα',
-        'Συνδεσμικές κακώσεις ή ρήξεις',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις ισχίου',
-      injuries: [
-        'Σύνδρομο πρόσκρουσης ισχίου',
-        'Ρήξεις επιχειλίου χόνδρου',
-        'Μυϊκές θλάσεις προσαγωγών',
-        'Μυικές θλάσεις καμπτήρων ισχίου',
-        'Τροχαντιρίτιδα',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις γόνατος',
-      injuries: [
-        'Ρήξη πρόσθιου χιαστού συνδέσμου',
-        'Χονδροπάθεια επιγονατίδας',
-        'Ρήξη έσω ή έξω πλαγίου συνδέσμου',
-        'Ρήξη έσω ή έξω μηνίσκου',
-        'Μυϊκές θλάσεις (τετρακεφάλου, οπίσθιων μηριαίων)',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις ποδιού',
-      injuries: [
-        'Διάστρεμμα αστραγάλου (ποδοκνημικής)',
-        'Κατάγματα (ποδοκνημικής, μεταταρσίων, δακτύλων)',
-        'Τενοντίτιδα ή ρήξεις αχιλλείου τένοντα',
-        'Μυϊκή θλάση γαστροκνημίου',
-        'Πελματιαία απονευρωσίτιδα',
-        'Αστάθεια ποδοκνημικής',
-      ],
-    },
-    {
-      title: 'Συχνές παθήσεις σπονδυλικής στήλης',
-      subtitle: '(Αυχένα, Θώρακα – Πλευρών, Οσφύος)',
-      injuries: [
-        'Οσφυϊκή ή αυχενική κήλη μεσοσπονδύλιου δίσκου',
-        'Στένωση σπονδυλικού σωλήνα',
-        'Θλάσεις, κακώσεις συνδέσμων',
-        'Οσφυαλγία και ισχιαλγία',
-        'Κακώσεις - θλάσεις πλευρών',
-        'Κατάγματα σπονδύλων',
-      ],
-    },
-  ];
+export class CommonInjuriesComponent implements OnInit, AfterViewInit {
+  categories = INJURY_CATEGORIES;
+
+  ngOnInit() {
+    // Empty - we'll set states in ngAfterViewInit
+  }
+
+  ngAfterViewInit() {
+    // Set initial states for animations - must be here for route changes
+    gsap.set('.injuries-hero-title', { opacity: 0, y: 30 });
+    gsap.set('.injury-card', { opacity: 0, y: 50 });
+    
+    setTimeout(() => {
+      this.initAnimations();
+    }, 50);
+  }
+
+  initAnimations() {
+    // Hero title animation - immediate on page load
+    gsap.to('.injuries-hero-title', {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power2.out'
+    });
+
+    // Injury cards staggered animation - immediate on page load
+    gsap.to('.injury-card', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: {
+        each: 0.2,
+        from: 'start'
+      },
+      ease: 'power2.out',
+      delay: 0.3
+    });
+  }
 }

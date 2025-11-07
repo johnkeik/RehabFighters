@@ -1,0 +1,59 @@
+// Loading Screen - Full App Overlay
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: fadeOut 0.5s ease-out 1.5s forwards;
+}
+
+.loading-logo {
+  width: 300px;
+  height: 300px;
+  animation: 
+    scaleRotate 2s ease-out forwards,
+    pulse 1s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px rgba(169, 58, 59, 0.6));
+  
+  @media (max-width: 700px) {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@keyframes scaleRotate {
+  0% {
+    transform: scale(0.05) rotate(180deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.5) rotate(360deg);
+  }
+  100% {
+    transform: scale(1) rotate(900deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    filter: drop-shadow(0 0 20px rgba(169, 58, 59, 0.4));
+  }
+  100% {
+    filter: drop-shadow(0 0 40px rgba(169, 58, 59, 0.8));
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

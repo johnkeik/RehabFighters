@@ -1,0 +1,36 @@
+// Clean image styling
+.image-container {
+  padding: 20px;
+}
+
+.profile-image {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(169, 58, 59, 0.4);
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(169, 58, 59, 0.6);
+  }
+}
+
+// Title with subtle glow
+.title-glow {
+  color: white;
+  text-shadow: 0 0 20px rgba(169, 58, 59, 0.5);
+  transition: text-shadow 0.3s ease;
+  
+  &:hover {
+    text-shadow: 0 0 30px rgba(169, 58, 59, 0.8);
+  }
+}
+
+// Banner with clean design
+.banner-box {
+  transition: all 0.3s ease;
+  box-shadow: 0 0 30px rgba(169, 58, 59, 0.3);
+  
+  &:hover {
+    box-shadow: 0 0 40px rgba(169, 58, 59, 0.5);
+    transform: scale(1.02);
+  }
+}

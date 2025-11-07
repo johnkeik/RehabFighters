@@ -40,3 +40,16 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+
+# Environment variables (if you create one)
+.env
+.env.local
+.env.*.local
+environment.*.ts
+!environment.ts

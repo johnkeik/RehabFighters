@@ -1,0 +1,351 @@
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  
+  @media (max-width: 700px) {
+    padding: 1rem;
+  }
+}
+
+// Hero Section
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  border-radius: 20px;
+  margin-bottom: 3rem;
+  
+  @media (max-width: 700px) {
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.about-hero-image {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(169, 58, 59, 0.4);
+  box-shadow: 0 20px 60px rgba(169, 58, 59, 0.4);
+  
+  @media (max-width: 700px) {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+.about-hero-title {
+  font-family: 'GothamGRBlack', sans-serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+  
+  .highlight {
+    color: #A93A3B;
+  }
+  
+  @media (max-width: 700px) {
+    font-size: 1.25rem;
+  }
+}
+
+// Section Styling
+.about-section {
+  margin-bottom: 4rem;
+  
+  @media (max-width: 700px) {
+    margin-bottom: 3rem;
+  }
+}
+
+.section-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'GothamGRBlack', sans-serif;
+  font-style: italic;
+  font-size: 1.75rem;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+  
+  @media (max-width: 700px) {
+    font-size: 1.5rem;
+  }
+}
+
+.title-underline {
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #A93A3B, transparent);
+  margin: 0 auto;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: #A93A3B;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(169, 58, 59, 0.8);
+  }
+}
+
+// Content Block
+.content-block {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 4px solid #A93A3B;
+  padding: 2rem;
+  border-radius: 8px;
+  
+  p {
+    font-family: 'GothamGRLight', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    @media (max-width: 700px) {
+      font-size: 0.95rem;
+    }
+  }
+  
+  .highlight-text {
+    font-family: 'GothamGRBlack', sans-serif;
+    font-style: italic;
+    color: #A93A3B;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+  }
+}
+
+// Dual Columns
+.dual-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.column-card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(169, 58, 59, 0.2);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: rgba(169, 58, 59, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+  }
+  
+  @media (max-width: 700px) {
+    padding: 1.5rem;
+  }
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.column-title {
+  font-family: 'GothamGRBlack', sans-serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #A93A3B;
+  margin-bottom: 1rem;
+}
+
+.column-card p {
+  font-family: 'GothamGRLight', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+// Credentials
+.credentials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+  
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.credentials-block {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.block-title {
+  font-family: 'GothamGRBlack', sans-serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #A93A3B;
+  margin-bottom: 1rem;
+}
+
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  
+  li {
+    font-family: 'GothamGRLight', sans-serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.75rem;
+    padding-left: 2rem;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      width: 15px;
+      height: 15px;
+      background-image: url('../../../assets/images/bullet.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Feature List
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: start;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  p {
+    font-family: 'GothamGRLight', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+  }
+}
+
+.feature-bullet {
+  width: 15px;
+  height: 15px;
+  background-image: url('../../../assets/images/bullet.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+// Principles Section
+.principles-content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 3rem;
+  align-items: start;
+  
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.principles-image {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(169, 58, 59, 0.3);
+  border: 2px solid rgba(169, 58, 59, 0.3);
+}
+
+.principles-text {
+  p {
+    font-family: 'GothamGRLight', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+  }
+}
+
+.principles-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  
+  li {
+    font-family: 'GothamGRLight', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      width: 15px;
+      height: 15px;
+      background-image: url('../../../assets/images/bullet.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.principle-value {
+  font-family: 'GothamGRBlack', sans-serif;
+  color: #A93A3B;
+}

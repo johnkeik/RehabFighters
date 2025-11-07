@@ -1,14 +1,77 @@
-<div class="flex flex-col items-center gap-14">
-  <div
-    class="flex flex-col sm:flex-row justify-center items-center sm:w-[60%] w-[80%] gap-5 mx-10"
-  >
-    <img
-      src="../../../assets/images/logo-image.png"
-      class="w-[50%] sm:w-auto"
-    />
-    <img src="../../../assets/images/logo-text.png" class="w-auto" />
-  </div>
-  <app-about-info />
-  <app-contact-card />
-  <app-testimonials />
+<div class="home-container">
+  <!-- Hero Section with Minimal Design -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-unified">
+        <div class="hero-text">
+          <img 
+            src="../../../assets/images/logo-text.png" 
+            class="hero-title"
+            alt="Rehab Fighters"
+          />
+          <div class="hero-divider"></div>
+          <p class="hero-tagline-text">
+            Φυσικοθεραπεία και αποκατάσταση<br class="hidden sm:inline" />
+            <span class="sm:hidden"> </span>για αθλητές μαχητικών σπορ
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section with Side-by-Side Layout -->
+  <section class="about-section">
+    <div class="about-content">
+      <!-- Image Column -->
+      <div class="about-image-col">
+        <div class="about-image-wrapper">
+          <img
+            src="../../../assets/images/about1.png"
+            class="about-image"
+            alt="Άγγελος Χαλμούκης"
+          />
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="about-text-col">
+        <div class="about-block">
+          <div class="section-badge">Γιατί Rehab Fighters;</div>
+          <p class="about-description">
+            Με το Rehab Fighters βάζουμε ένα τέλος στις αμιγώς παθητικές θεραπείες
+            και πιστεύουμε περισσότερο από ποτέ στην ενεργητική συμμετοχή σου.
+            Ενθαρρύνουμε κατά την αποκατάσταση τη νοοτροπία μαχητή που τη
+            χαρακτηρίζουν η συνέπεια, η αφοσίωση και το σθένος.
+          </p>
+          <p class="about-description">
+            Η κάθε θεραπεία είναι εξατομικευμένη και προσαρμοσμένη στις ανάγκες σου. 
+            Στη διαδρομή σου στην αποκατάσταση δεν είμαστε απλά δίπλα σου, 
+            <strong>μαχόμαστε μαζί σου</strong> για να διασφαλίσουμε το ιδανικό αποτέλεσμα.
+          </p>
+        </div>
+
+        <div class="about-block">
+          <div class="section-badge">Ο άνθρωπος πίσω από την ιδέα</div>
+          <p class="about-description">
+            Είμαι ο <strong>Άγγελος Χαλμούκης</strong> φυσικοθεραπευτής με εξειδικεύσεις σε
+            Orthopaedic Manual Therapy, Mulligan, PNF και MLD. Μετά από χρόνια
+            αφοσίωσης στα μαχητικά αθλήματα και αδιάκοπη ενασχόληση με τη
+            φυσικοθεραπεία, αποφάσισα να συνδυάσω την εξειδικευμένη γνώση και
+            πρακτική στη φυσικοθεραπεία με την εμπειρία και το πάθος μου για τα
+            μαχητικά αθλήματα.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <app-contact-card />
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <app-testimonials />
+  </section>
 </div>

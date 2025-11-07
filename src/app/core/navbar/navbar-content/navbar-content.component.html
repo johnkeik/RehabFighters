@@ -1,64 +1,85 @@
-<div
-  class="w-full h-full flex flex-col justify-center items-center bg-transparent p-10 sm:flex-row sm:px-10 sm:py-4 sm:gap-3 sm:h-[60px]"
->
+<div class="navbar-content">
   <img
     src="../../../assets/images/LOGOMARK-BLACK.png"
-    class="w-[50%] sm:w-auto sm:h-[50px]"
+    class="navbar-logo"
+    alt="Rehab Fighters Logo"
   />
-  <a
-    routerLinkActive=" active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    routerLink="home"
-    class="text-black font-bold sm:font-normal text-lg sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >ΑΡΧΙΚΗ</a
-  >
-  <div class="hidden sm:flex h-[16px] w-[1px] bg-black"></div>
-  <a
-    routerLink="about"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="text-black text-lg font-bold sm:font-normal sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</a
-  >
-  <div class="hidden sm:flex h-[16px] w-[1px] bg-black"></div>
-  <a
-    routerLink="commonInjuries"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="text-black font-bold sm:font-normal text-lg sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >ΣΥΧΝΕΣ ΠΑΘΗΣΕΙΣ</a
-  >
-  <div class="hidden sm:flex h-[16px] w-[1px] bg-black"></div>
+  
+  <nav class="nav-links">
+    <a
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLink="home"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">ΑΡΧΙΚΗ</span>
+      <span class="nav-underline"></span>
+    </a>
+    
+    <div class="nav-divider"></div>
+    
+    <a
+      routerLink="about"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</span>
+      <span class="nav-underline"></span>
+    </a>
+    
+    <div class="nav-divider"></div>
+    
+    <a
+      routerLink="commonInjuries"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">ΣΥΧΝΕΣ ΠΑΘΗΣΕΙΣ</span>
+      <span class="nav-underline"></span>
+    </a>
+    
+    <div class="nav-divider"></div>
 
-  <a
-    routerLink="faqs"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="text-black font-bold sm:font-normal text-lg sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >FAQ's</a
-  >
-  <div class="hidden sm:flex h-[16px] w-[1px] bg-black"></div>
+    <a
+      routerLink="faqs"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">FAQ's</span>
+      <span class="nav-underline"></span>
+    </a>
+    
+    <div class="nav-divider"></div>
 
-  <a
-    routerLink="blog"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="text-black font-bold sm:font-normal text-lg sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >BLOG</a
-  >
-  <div class="hidden sm:flex h-[16px] w-[1px] bg-black"></div>
+    <a
+      routerLink="blog"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">BLOG</span>
+      <span class="nav-underline"></span>
+    </a>
+    
+    <div class="nav-divider"></div>
 
-  <a
-    routerLink="contact"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="text-black font-bold sm:font-normal text-lg sm:text-xs pb-1 sm:pb-0"
-    (click)="closeNavbar()"
-    >ΕΠΙΚΟΙΝΩΝΙΑ</a
-  >
+    <a
+      routerLink="contact"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="closeNavbar()"
+    >
+      <span class="nav-text">ΕΠΙΚΟΙΝΩΝΙΑ</span>
+      <span class="nav-underline"></span>
+    </a>
+  </nav>
 </div>
