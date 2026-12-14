@@ -1,9 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: 'app-question',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './question.component.html',
     styleUrl: './question.component.scss'
 })

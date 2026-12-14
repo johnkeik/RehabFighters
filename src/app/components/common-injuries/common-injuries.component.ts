@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { INJURY_CATEGORIES } from './injuries-data';
@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 @Component({
     selector: 'app-common-injuries',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './common-injuries.component.html',
     styleUrl: './common-injuries.component.scss'
 })

@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { NgForm, FormsModule } from '@angular/forms';
 import { LoaderComponent } from '../loader/loader.component';
@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 
 @Component({
     selector: 'app-contact',
-    imports: [CommonModule, FormsModule, LoaderComponent],
+    imports: [FormsModule, LoaderComponent],
     templateUrl: './contact.component.html',
     styleUrl: './contact.component.scss'
 })

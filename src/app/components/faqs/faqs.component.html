@@ -9,34 +9,41 @@
 
   <!-- FAQs List -->
   <ul class="faqs-list">
-    <li class="faq-item" *ngFor="let faq of faqs" [class.expanded]="isExpanded(faq.id)">
-      <div class="faq-question" (click)="toggleFaq(faq.id)">
-        <h3 class="question-text">{{ faq.question }}</h3>
-        <span class="toggle-icon">{{ isExpanded(faq.id) ? '−' : '+' }}</span>
-      </div>
-      
-      <div class="faq-answer" [class.show]="isExpanded(faq.id)">
-        <div class="answer-content">
-          <!-- Simple text answer -->
-          <p *ngIf="!isArray(faq.answer)" class="answer-text">
-            {{ faq.answer }}
-          </p>
-          
-          <!-- Complex answer with multiple paragraphs and bullets -->
-          <ng-container *ngIf="isArray(faq.answer)">
-            <p *ngFor="let paragraph of asArray(faq.answer); first as isFirst" class="answer-text">
-              {{ paragraph }}
-            </p>
-            
-            <!-- Show bullets if they exist -->
-            <ul *ngIf="faq.hasBullets && faq.bullets" class="bullets-list">
-              <li *ngFor="let bullet of faq.bullets" class="bullet-item">
-                {{ bullet }}
-              </li>
-            </ul>
-          </ng-container>
+    @for (faq of faqs; track faq) {
+      <li class="faq-item" [class.expanded]="isExpanded(faq.id)">
+        <div class="faq-question" (click)="toggleFaq(faq.id)">
+          <h3 class="question-text">{{ faq.question }}</h3>
+          <span class="toggle-icon">{{ isExpanded(faq.id) ? '−' : '+' }}</span>
         </div>
-      </div>
-    </li>
+        <div class="faq-answer" [class.show]="isExpanded(faq.id)">
+          <div class="answer-content">
+            <!-- Simple text answer -->
+            @if (!isArray(faq.answer)) {
+              <p class="answer-text">
+                {{ faq.answer }}
+              </p>
+            }
+            <!-- Complex answer with multiple paragraphs and bullets -->
+            @if (isArray(faq.answer)) {
+              @for (paragraph of asArray(faq.answer); track paragraph; let isFirst = $first) {
+                <p class="answer-text">
+                  {{ paragraph }}
+                </p>
+              }
+              <!-- Show bullets if they exist -->
+              @if (faq.hasBullets && faq.bullets) {
+                <ul class="bullets-list">
+                  @for (bullet of faq.bullets; track bullet) {
+                    <li class="bullet-item">
+                      {{ bullet }}
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          </div>
+        </div>
+      </li>
+    }
   </ul>
 </div>

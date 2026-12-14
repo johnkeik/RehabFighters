@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FAQS, FAQ } from './faqs-data';
@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 @Component({
     selector: 'app-faqs',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './faqs.component.html',
     styleUrl: './faqs.component.scss'
 })

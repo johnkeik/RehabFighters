@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BLOG_ARTICLES, BlogArticle } from './blog-data';
@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 @Component({
     selector: 'app-blog',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './blog.component.html',
     styleUrl: './blog.component.scss'
 })

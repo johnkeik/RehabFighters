@@ -14,17 +14,22 @@
 
   <!-- Injuries Grid -->
   <div class="injuries-grid">
-    <article class="injury-card" *ngFor="let category of categories">
-      <div class="card-header">
-        <h2 class="card-title">{{ category.title }}</h2>
-        <p *ngIf="category.subtitle" class="card-subtitle">{{ category.subtitle }}</p>
-      </div>
-      
-      <ul class="injuries-list">
-        <li *ngFor="let injury of category.injuries" class="injury-item">
-          {{ injury }}
-        </li>
-      </ul>
-    </article>
+    @for (category of categories; track category) {
+      <article class="injury-card">
+        <div class="card-header">
+          <h2 class="card-title">{{ category.title }}</h2>
+          @if (category.subtitle) {
+            <p class="card-subtitle">{{ category.subtitle }}</p>
+          }
+        </div>
+        <ul class="injuries-list">
+          @for (injury of category.injuries; track injury) {
+            <li class="injury-item">
+              {{ injury }}
+            </li>
+          }
+        </ul>
+      </article>
+    }
   </div>
 </div>
