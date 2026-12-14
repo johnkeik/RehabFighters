@@ -2,8 +2,7 @@ import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angul
 
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FooterComponent } from './core/footer/footer.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { AppModule } from './app.module';
+import { TranslateService } from '@ngx-translate/core';
 import { NavbarComponent } from './core/navbar/navbar.component';
 
 @Component({
@@ -13,9 +12,7 @@ import { NavbarComponent } from './core/navbar/navbar.component';
     RouterLink,
     RouterLinkActive,
     NavbarComponent,
-    FooterComponent,
-    TranslateModule,
-    AppModule
+    FooterComponent
 ],
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -26,7 +23,7 @@ export class AppComponent implements OnInit {
   isLoading = true;
 
   constructor(private translate: TranslateService) {
-    translate.setDefaultLang('gr');
+    translate.setFallbackLang('gr');
     translate.use('gr');
   }
 

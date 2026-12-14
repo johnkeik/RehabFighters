@@ -81,7 +81,7 @@ export class ContactComponent implements OnInit, AfterViewInit {
         'service_ci76d1g',
         'template_zhtwxhy',
         e.target as HTMLFormElement,
-        'Qg2y-7Eq6_F6KqH3N'
+        { publicKey: 'Qg2y-7Eq6_F6KqH3N' }
       )
       .then(
         () => {
