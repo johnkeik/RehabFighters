@@ -1,16 +1,16 @@
-import { Component, EventEmitter, HostListener, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, HostListener, Output, ChangeDetectionStrategy } from '@angular/core';
+
 import { RouterModule } from '@angular/router';
 
 export interface NavbarToggle {
   isNavbarVisible: boolean;
 }
 @Component({
-  selector: 'app-navbar-content',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './navbar-content.component.html',
-  styleUrl: './navbar-content.component.scss',
+    selector: 'app-navbar-content',
+    imports: [RouterModule],
+    templateUrl: './navbar-content.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './navbar-content.component.scss'
 })
 export class NavbarContentComponent {
   @Output() onToggleNavbar: EventEmitter<NavbarToggle> = new EventEmitter();

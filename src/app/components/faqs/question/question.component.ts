@@ -1,12 +1,12 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+
 
 @Component({
-  selector: 'app-question',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './question.component.html',
-  styleUrl: './question.component.scss',
+    selector: 'app-question',
+    imports: [],
+    templateUrl: './question.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './question.component.scss'
 })
 export class QuestionComponent {
   @Input() title: string;

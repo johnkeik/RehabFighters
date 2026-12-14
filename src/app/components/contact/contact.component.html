@@ -16,7 +16,7 @@
     <!-- Contact Info Card -->
     <div class="contact-info-card">
       <h2 class="info-title">Στοιχεία Επικοινωνίας</h2>
-      
+
       <div class="info-section">
         <div class="info-item">
           <div class="info-text">
@@ -62,7 +62,7 @@
     <!-- Contact Form Card -->
     <div class="contact-form-card">
       <h2 class="form-title">Στείλε μας Μήνυμα</h2>
-      
+
       <form #contactForm="ngForm" (ngSubmit)="sendEmail($event, contactForm)" class="contact-form">
         <div class="form-row">
           <div class="form-group">
@@ -77,11 +77,17 @@
               required
               minlength="2"
               [class.invalid]="nameInput.invalid && nameInput.touched"
-            />
-            <span class="error-message" *ngIf="nameInput.invalid && nameInput.touched">
-              <span *ngIf="nameInput.errors?.['required']">Το όνομα είναι υποχρεωτικό</span>
-              <span *ngIf="nameInput.errors?.['minlength']">Το όνομα πρέπει να έχει τουλάχιστον 2 χαρακτήρες</span>
-            </span>
+              />
+            @if (nameInput.invalid && nameInput.touched) {
+              <span class="error-message">
+                @if (nameInput.errors?.['required']) {
+                  <span>Το όνομα είναι υποχρεωτικό</span>
+                }
+                @if (nameInput.errors?.['minlength']) {
+                  <span>Το όνομα πρέπει να έχει τουλάχιστον 2 χαρακτήρες</span>
+                }
+              </span>
+            }
           </div>
           <div class="form-group">
             <input
@@ -95,11 +101,17 @@
               required
               email
               [class.invalid]="emailInput.invalid && emailInput.touched"
-            />
-            <span class="error-message" *ngIf="emailInput.invalid && emailInput.touched">
-              <span *ngIf="emailInput.errors?.['required']">Το email είναι υποχρεωτικό</span>
-              <span *ngIf="emailInput.errors?.['email']">Παρακαλώ εισάγετε έγκυρο email</span>
-            </span>
+              />
+            @if (emailInput.invalid && emailInput.touched) {
+              <span class="error-message">
+                @if (emailInput.errors?.['required']) {
+                  <span>Το email είναι υποχρεωτικό</span>
+                }
+                @if (emailInput.errors?.['email']) {
+                  <span>Παρακαλώ εισάγετε έγκυρο email</span>
+                }
+              </span>
+            }
           </div>
         </div>
 
@@ -116,19 +128,31 @@
             minlength="10"
             [class.invalid]="messageInput.invalid && messageInput.touched"
           ></textarea>
-          <span class="error-message" *ngIf="messageInput.invalid && messageInput.touched">
-            <span *ngIf="messageInput.errors?.['required']">Το μήνυμα είναι υποχρεωτικό</span>
-            <span *ngIf="messageInput.errors?.['minlength']">Το μήνυμα πρέπει να έχει τουλάχιστον 10 χαρακτήρες</span>
-          </span>
+          @if (messageInput.invalid && messageInput.touched) {
+            <span class="error-message">
+              @if (messageInput.errors?.['required']) {
+                <span>Το μήνυμα είναι υποχρεωτικό</span>
+              }
+              @if (messageInput.errors?.['minlength']) {
+                <span>Το μήνυμα πρέπει να έχει τουλάχιστον 10 χαρακτήρες</span>
+              }
+            </span>
+          }
         </div>
 
-        <div class="form-message" *ngIf="informativeMessage !== ''" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
-          {{ informativeMessage }}
-        </div>
+        @if (informativeMessage !== '') {
+          <div class="form-message" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+            {{ informativeMessage }}
+          </div>
+        }
 
         <button type="submit" class="form-submit" [disabled]="emailLoading || contactForm.invalid">
-          <span *ngIf="!emailLoading">Αποστολή</span>
-          <app-loader *ngIf="emailLoading"></app-loader>
+          @if (!emailLoading) {
+            <span>Αποστολή</span>
+          }
+          @if (emailLoading) {
+            <app-loader></app-loader>
+          }
         </button>
       </form>
     </div>

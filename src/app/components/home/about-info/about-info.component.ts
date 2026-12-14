@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 
 @Component({
-  selector: 'app-about-info',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './about-info.component.html',
-  styleUrl: './about-info.component.scss'
+    selector: 'app-about-info',
+    imports: [],
+    templateUrl: './about-info.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './about-info.component.scss'
 })
 export class AboutInfoComponent {
 

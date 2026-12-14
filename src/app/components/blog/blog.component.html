@@ -8,48 +8,49 @@
   </section>
 
   <!-- Full Article View -->
-  <div class="article-detail" *ngIf="selectedArticle">
-    <button class="back-btn" (click)="closeArticle()">
-      ← Επιστροφή στα άρθρα
-    </button>
-    
-    <article class="full-article">
-      <div class="article-image-wrapper">
-        <img [src]="selectedArticle.image" [alt]="selectedArticle.title" class="article-image" />
-      </div>
-      
-      <div class="article-body">
-        <h1 class="article-title">{{ selectedArticle.title }}</h1>
-        
-        <div class="article-content">
-          <p *ngFor="let paragraph of selectedArticle.content">
-            {{ paragraph }}
-          </p>
-          
-          <p class="references">
-            <span class="ref-label">References:</span> {{ selectedArticle.references }}
-          </p>
+  @if (selectedArticle) {
+    <div class="article-detail">
+      <button class="back-btn" (click)="closeArticle()">
+        ← Επιστροφή στα άρθρα
+      </button>
+      <article class="full-article">
+        <div class="article-image-wrapper">
+          <img [src]="selectedArticle.image" [alt]="selectedArticle.title" class="article-image" />
         </div>
-      </div>
-    </article>
-  </div>
+        <div class="article-body">
+          <h1 class="article-title">{{ selectedArticle.title }}</h1>
+          <div class="article-content">
+            @for (paragraph of selectedArticle.content; track paragraph) {
+              <p>
+                {{ paragraph }}
+              </p>
+            }
+            <p class="references">
+              <span class="ref-label">References:</span> {{ selectedArticle.references }}
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  }
 
   <!-- Blog Grid View -->
-  <div class="blog-grid" *ngIf="!selectedArticle">
-    <article class="blog-card" *ngFor="let article of articles">
-      <div class="card-image-wrapper">
-        <img [src]="article.image" [alt]="article.title" class="card-image" />
-      </div>
-      
-      <div class="card-content">
-        <h2 class="card-title">{{ article.title }}</h2>
-        
-        <p class="card-preview">{{ article.preview }}</p>
-        
-        <button class="read-more-btn" (click)="openArticle(article)">
-          Διάβασε περισσότερα
-        </button>
-      </div>
-    </article>
-  </div>
+  @if (!selectedArticle) {
+    <div class="blog-grid">
+      @for (article of articles; track article) {
+        <article class="blog-card">
+          <div class="card-image-wrapper">
+            <img [src]="article.image" [alt]="article.title" class="card-image" />
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">{{ article.title }}</h2>
+            <p class="card-preview">{{ article.preview }}</p>
+            <button class="read-more-btn" (click)="openArticle(article)">
+              Διάβασε περισσότερα
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
 </div>

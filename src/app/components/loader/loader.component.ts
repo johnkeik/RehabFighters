@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 
 @Component({
-  selector: 'app-loader',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './loader.component.html',
-  styleUrl: './loader.component.scss'
+    selector: 'app-loader',
+    imports: [],
+    templateUrl: './loader.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './loader.component.scss'
 })
 export class LoaderComponent {
 

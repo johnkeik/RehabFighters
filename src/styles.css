@@ -1,0 +1,64 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  --font-gothamBlack: GothamGRBlack, sans-serif;
+  --font-gothamLight: GothamGRLight, sans-serif;
+
+  --breakpoint-sm: 700px;
+
+  --color-accent: #a93a3b;
+  --color-accentContrast: #ffffff;
+  --color-background: #000000;
+  --color-primaryTxt: #ffffff;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: 'GothamGRBlack';
+    src: url('../fonts/GothamGRBlack.woff');
+  }
+  @font-face {
+    font-family: 'GothamGRLight';
+    src: url('../fonts/GothamGRLight.otf');
+  }
+}
+
+/*
+  Kept in the base layer so that utilities (e.g. text-black on an h1) still
+  override these element styles, as they did in Tailwind v3. In v4, unlayered
+  styles would beat every layered utility.
+*/
+@layer base {
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  li {
+    color: white;
+  }
+
+  body {
+    background-image: url("./assets/images/body-background.png");
+    background-color: black;
+  }
+}

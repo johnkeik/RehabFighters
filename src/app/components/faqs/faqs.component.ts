@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FAQS, FAQ } from './faqs-data';
@@ -7,11 +7,11 @@ import { FAQS, FAQ } from './faqs-data';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-faqs',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './faqs.component.html',
-  styleUrl: './faqs.component.scss',
+    selector: 'app-faqs',
+    imports: [],
+    templateUrl: './faqs.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './faqs.component.scss'
 })
 export class FaqsComponent implements OnInit, AfterViewInit {
   faqs = FAQS;

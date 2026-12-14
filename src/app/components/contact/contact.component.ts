@@ -1,16 +1,16 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { NgForm, FormsModule } from '@angular/forms';
 import { LoaderComponent } from '../loader/loader.component';
 import { gsap } from 'gsap';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LoaderComponent],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss',
+    selector: 'app-contact',
+    imports: [FormsModule, LoaderComponent],
+    templateUrl: './contact.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit, AfterViewInit {
   user_name: string = '';
@@ -81,7 +81,7 @@ export class ContactComponent implements OnInit, AfterViewInit {
         'service_ci76d1g',
         'template_zhtwxhy',
         e.target as HTMLFormElement,
-        'Qg2y-7Eq6_F6KqH3N'
+        { publicKey: 'Qg2y-7Eq6_F6KqH3N' }
       )
       .then(
         () => {

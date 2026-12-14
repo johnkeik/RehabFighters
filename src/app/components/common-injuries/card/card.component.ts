@@ -1,12 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-card',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './card.component.html',
-  styleUrl: './card.component.scss',
+    selector: 'app-card',
+    imports: [CommonModule],
+    templateUrl: './card.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './card.component.scss'
 })
 export class CardComponent {
   @Input() title: string;

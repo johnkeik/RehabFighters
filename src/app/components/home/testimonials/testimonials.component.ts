@@ -1,12 +1,12 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+
 
 @Component({
-  selector: 'app-testimonials',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './testimonials.component.html',
-  styleUrl: './testimonials.component.scss',
+    selector: 'app-testimonials',
+    imports: [],
+    templateUrl: './testimonials.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './testimonials.component.scss'
 })
 export class TestimonialsComponent {
   @ViewChild('mediaScroller') mediaScroller!: ElementRef;

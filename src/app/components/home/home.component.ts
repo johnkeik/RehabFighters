@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+
 import { ContactCardComponent } from './contact-card/contact-card.component';
 import { AboutInfoComponent } from './about-info/about-info.component';
 import { TestimonialsComponent } from './testimonials/testimonials.component';
@@ -10,16 +10,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [
-    CommonModule,
+    selector: 'app-home',
+    imports: [
     ContactCardComponent,
     AboutInfoComponent,
-    TestimonialsComponent,
-  ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+    TestimonialsComponent
+],
+    templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit, AfterViewInit {
   isVisible = true;

@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BLOG_ARTICLES, BlogArticle } from './blog-data';
@@ -7,11 +7,11 @@ import { BLOG_ARTICLES, BlogArticle } from './blog-data';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-blog',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './blog.component.html',
-  styleUrl: './blog.component.scss',
+    selector: 'app-blog',
+    imports: [],
+    templateUrl: './blog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './blog.component.scss'
 })
 export class BlogComponent implements OnInit, AfterViewInit {
   articles = BLOG_ARTICLES;
