@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './core/footer/footer.component';
 import { TranslateService } from '@ngx-translate/core';
 import { NavbarComponent } from './core/navbar/navbar.component';
@@ -9,8 +9,6 @@ import { NavbarComponent } from './core/navbar/navbar.component';
     selector: 'app-root',
     imports: [
     RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
     NavbarComponent,
     FooterComponent
 ],
