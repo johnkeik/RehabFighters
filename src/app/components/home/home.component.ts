@@ -1,7 +1,6 @@
 import { Component, OnInit, AfterViewInit, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { ContactCardComponent } from './contact-card/contact-card.component';
-import { AboutInfoComponent } from './about-info/about-info.component';
 import { TestimonialsComponent } from './testimonials/testimonials.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
     selector: 'app-home',
     imports: [
     ContactCardComponent,
-    AboutInfoComponent,
     TestimonialsComponent
 ],
     templateUrl: './home.component.html',
