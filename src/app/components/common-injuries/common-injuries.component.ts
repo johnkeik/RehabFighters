@@ -7,11 +7,10 @@ import { INJURY_CATEGORIES } from './injuries-data';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-common-injuries',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './common-injuries.component.html',
-  styleUrl: './common-injuries.component.scss',
+    selector: 'app-common-injuries',
+    imports: [CommonModule],
+    templateUrl: './common-injuries.component.html',
+    styleUrl: './common-injuries.component.scss'
 })
 export class CommonInjuriesComponent implements OnInit, AfterViewInit {
   categories = INJURY_CATEGORIES;

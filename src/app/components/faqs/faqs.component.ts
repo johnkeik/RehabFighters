@@ -7,11 +7,10 @@ import { FAQS, FAQ } from './faqs-data';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-faqs',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './faqs.component.html',
-  styleUrl: './faqs.component.scss',
+    selector: 'app-faqs',
+    imports: [CommonModule],
+    templateUrl: './faqs.component.html',
+    styleUrl: './faqs.component.scss'
 })
 export class FaqsComponent implements OnInit, AfterViewInit {
   faqs = FAQS;

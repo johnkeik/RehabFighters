@@ -6,11 +6,10 @@ import { LoaderComponent } from '../loader/loader.component';
 import { gsap } from 'gsap';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LoaderComponent],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss',
+    selector: 'app-contact',
+    imports: [CommonModule, FormsModule, LoaderComponent],
+    templateUrl: './contact.component.html',
+    styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit, AfterViewInit {
   user_name: string = '';

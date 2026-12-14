@@ -7,20 +7,19 @@ import { AppModule } from './app.module';
 import { NavbarComponent } from './core/navbar/navbar.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    NavbarComponent,
-    FooterComponent,
-    TranslateModule,
-    AppModule,
-  ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+    selector: 'app-root',
+    imports: [
+        CommonModule,
+        RouterOutlet,
+        RouterLink,
+        RouterLinkActive,
+        NavbarComponent,
+        FooterComponent,
+        TranslateModule,
+        AppModule,
+    ],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
   title = 'Rehab Fighters';

@@ -7,11 +7,10 @@ import { BLOG_ARTICLES, BlogArticle } from './blog-data';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
-  selector: 'app-blog',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './blog.component.html',
-  styleUrl: './blog.component.scss',
+    selector: 'app-blog',
+    imports: [CommonModule],
+    templateUrl: './blog.component.html',
+    styleUrl: './blog.component.scss'
 })
 export class BlogComponent implements OnInit, AfterViewInit {
   articles = BLOG_ARTICLES;

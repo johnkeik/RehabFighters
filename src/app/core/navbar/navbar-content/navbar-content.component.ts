@@ -6,11 +6,10 @@ export interface NavbarToggle {
   isNavbarVisible: boolean;
 }
 @Component({
-  selector: 'app-navbar-content',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './navbar-content.component.html',
-  styleUrl: './navbar-content.component.scss',
+    selector: 'app-navbar-content',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './navbar-content.component.html',
+    styleUrl: './navbar-content.component.scss'
 })
 export class NavbarContentComponent {
   @Output() onToggleNavbar: EventEmitter<NavbarToggle> = new EventEmitter();
