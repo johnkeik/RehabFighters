@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router, RouterModule } from '@angular/router';
 
@@ -6,6 +6,7 @@ import { Router, RouterModule } from '@angular/router';
     selector: 'app-contact-card',
     imports: [RouterModule],
     templateUrl: './contact-card.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contact-card.component.scss'
 })
 export class ContactCardComponent {

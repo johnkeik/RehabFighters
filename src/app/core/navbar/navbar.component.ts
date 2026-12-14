@@ -6,6 +6,7 @@ import {
   OnInit,
   Output,
   Renderer2,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -17,6 +18,7 @@ import {
     selector: 'app-navbar',
     imports: [CommonModule, NavbarContentComponent],
     templateUrl: './navbar.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnInit {

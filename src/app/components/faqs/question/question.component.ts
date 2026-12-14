@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
     selector: 'app-question',
     imports: [],
     templateUrl: './question.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './question.component.scss'
 })
 export class QuestionComponent {

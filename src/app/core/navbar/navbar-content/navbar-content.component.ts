@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostListener, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
 
@@ -9,6 +9,7 @@ export interface NavbarToggle {
     selector: 'app-navbar-content',
     imports: [RouterModule],
     templateUrl: './navbar-content.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './navbar-content.component.scss'
 })
 export class NavbarContentComponent {

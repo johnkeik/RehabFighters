@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
     selector: 'app-faqs',
     imports: [],
     templateUrl: './faqs.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './faqs.component.scss'
 })
 export class FaqsComponent implements OnInit, AfterViewInit {

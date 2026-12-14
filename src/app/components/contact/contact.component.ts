@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { NgForm, FormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import { gsap } from 'gsap';
     selector: 'app-contact',
     imports: [FormsModule, LoaderComponent],
     templateUrl: './contact.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit, AfterViewInit {

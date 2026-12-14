@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { ContactCardComponent } from './contact-card/contact-card.component';
 import { AboutInfoComponent } from './about-info/about-info.component';
@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
     TestimonialsComponent
 ],
     templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit, AfterViewInit {
